@@ -11,11 +11,12 @@ from sympy.parsing.sympy_parser import (
     convert_xor
 )
 
-app = FastAPI(title="Graphle Math Engine")
+app = FastAPI(title="Grapholo Math Engine")
 
-@app.get("/")
+@app.api_route("/", methods=["GET", "HEAD"])
 def read_root():
     return {"status": "Math Engine Online"}
+
 
 # --- Data Models (Pydantic) ---
 class Point(BaseModel):
@@ -38,12 +39,9 @@ def validate_equation(request: ValidationRequest):
         # convert_xor handles "^" -> "**"
         transformations = (standard_transformations + (implicit_multiplication_application, convert_xor))
         
-        # Pre-clean caret ^ to ** for reliable parsing
-        clean_equation = request.equation.replace('^', '**')
-
         # Parse the string into a secure mathematical expression
         x_sym = sympy.Symbol('x')
-        expr = parse_expr(clean_equation, transformations=transformations, evaluate=True)
+        expr = parse_expr(request.equation, transformations=transformations, evaluate=False)
 
         # Verify against each target point
         for target in request.targets:
@@ -58,6 +56,5 @@ def validate_equation(request: ValidationRequest):
         return {"isValid": True, "message": "All targets hit!"}
 
     except Exception as e:
-        # Catch invalid math syntax and report explicit detail
-        print(f"Validation error: {e}")
-        raise HTTPException(status_code=400, detail=f"Invalid expression: {str(e)}")
+        # Catch invalid math syntax (e.g., mismatched parentheses or random text)
+        raise HTTPException(status_code=400, detail="Invalid mathematical expression")
