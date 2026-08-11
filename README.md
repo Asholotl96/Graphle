@@ -14,7 +14,7 @@ Play the game, track your progress, and share your path to victory with Wordle-s
 
 ## Features
 
-* **Real-time Graphing Engine:** Fluid, 60fps rendering using the HTML5 Canvas API and `mathjs`. Watch your curve update in real-time as you type.
+* **Real-time Graphing Engine:** Fluid rendering using the HTML5 Canvas API and `mathjs`. Watch your curve update in real-time as you type.
 * **Daily Passive Resets:** A custom Python worker continuously runs in the background, mathematically generating and inserting new puzzles at exactly midnight UTC.
 * **Server-Side Anti-Cheat:** The C# API Gateway routes user submissions to a secure Python microservice utilizing `SymPy`. Math is validated mathematically on the server, completely preventing client-side spoofing.
 * **Wordle-Style Gamification:** The game tracks your attempts and generates a shareable matrix representing your path to solving the puzzle (e.g., `Grapholo #1 🟥🟩🟥 ➡️ 🟩🟩🟩`).
